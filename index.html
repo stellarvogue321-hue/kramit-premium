@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRAMIT Premium - Premium Clothing Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>KRAMIT Premium</h1>
+            <p>Luxury Clothing for Modern Living</p>
+            <div class="header-actions">
+                <input type="text" id="searchBar" placeholder="Search products..." class="search-bar">
+                <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="#all" onclick="filterCategory('all')">All Products</a></li>
+            <li><a href="#tshirts" onclick="filterCategory('tshirts')">T-Shirts</a></li>
+            <li><a href="#shirts" onclick="filterCategory('shirts')">Shirts</a></li>
+            <li><a href="#jeans" onclick="filterCategory('jeans')">Jeans</a></li>
+            <li><a href="#jackets" onclick="filterCategory('jackets')">Jackets</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Premium Quality Clothing</h2>
+                <p>Discover our exclusive collection of premium apparel</p>
+                <button class="cta-btn" onclick="document.getElementById('all').scrollIntoView()">Shop Now</button>
+            </div>
+        </section>
+
+        <section class="filters">
+            <label for="priceFilter">Filter by Price:</label>
+            <select id="priceFilter" onchange="filterByPrice()">
+                <option value="all">All Prices</option>
+                <option value="0-50">$0 - $50</option>
+                <option value="50-100">$50 - $100</option>
+                <option value="100-200">$100 - $200</option>
+                <option value="200+">$200+</option>
+            </select>
+        </section>
+
+        <section id="all" class="products">
+            <!-- Products will be dynamically loaded here -->
+        </section>
+    </main>
+
+    <section id="cart" class="cart-sidebar hidden">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Cart items will be displayed here -->
+        </div>
+        <div class="cart-footer">
+            <p>Total: $<span id="cartTotal">0.00</span></p>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 KRAMIT Premium. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
